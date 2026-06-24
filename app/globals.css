@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper-100 text-ink-800 antialiased;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-ink-200 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ink-300;
+}
+
+/* Message content styles */
+.message-content p {
+  margin-bottom: 0.75rem;
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.message-content code {
+  @apply bg-paper-200 text-ink-700 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.message-content pre {
+  @apply bg-ink-900 text-paper-50 rounded-lg p-4 my-3 overflow-x-auto text-sm font-mono;
+}
+
+.message-content pre code {
+  @apply bg-transparent text-paper-50 px-0 py-0 rounded-none;
+}
+
+.message-content ul,
+.message-content ol {
+  @apply pl-5 my-2;
+}
+
+.message-content ul {
+  @apply list-disc;
+}
+
+.message-content ol {
+  @apply list-decimal;
+}
+
+.message-content li {
+  @apply mb-1;
+}
+
+.message-content blockquote {
+  @apply border-l-2 border-paper-300 pl-4 italic text-ink-500 my-3;
+}
+
+.message-content a {
+  @apply underline decoration-1 underline-offset-2 text-ink-600 hover:text-ink-800;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4 {
+  @apply font-semibold mt-5 mb-2;
+}
+
+.message-content h1 { @apply text-lg; }
+.message-content h2 { @apply text-base; }
+.message-content h3 { @apply text-sm; }
+
+.message-content table {
+  @apply w-full border-collapse my-3 text-sm;
+}
+
+.message-content th,
+.message-content td {
+  @apply border border-paper-200 px-3 py-2 text-left;
+}
+
+.message-content th {
+  @apply bg-paper-200 font-medium;
+}
+
+.message-content hr {
+  @apply my-4 border-paper-200;
+}
+
+/* Fade-in animation for streaming text */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stream-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* Pulse dot for streaming indicator */
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite both;
+}
+
+.pulse-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.pulse-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
